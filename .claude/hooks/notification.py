@@ -1,0 +1,31 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""Notification - tell user when input is needed."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+
+def main():
+    # Consume stdin (required by hook system)
+    sys.stdin.read()
+
+    # Announce notification
+    tts_script = Path(__file__).parent / "utils" / "api_tts.py"
+    subprocess.run(
+        ["uv", "run", str(tts_script), "Hey _USER_NAME_, I need your input."],
+        capture_output=True,
+        timeout=10
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        pass
+    sys.exit(0)

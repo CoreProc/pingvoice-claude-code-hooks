@@ -20,6 +20,8 @@ Usage:
 Environment Variables:
     PINGVOICE_API_KEY: Required. Your Sanctum API token for authentication.
     PINGVOICE_API_URL: Optional. API endpoint URL (default: http://localhost/api/tts)
+    PINGVOICE_API_VOICE_ID: Optional. Voice to use (Kore, Puck, Zephyr, Charon, Fenrir, Aoede, Leda, Orus, Perseus)
+    PINGVOICE_ORIGIN: Optional. Origin identifier for request tracking (e.g., "Claude Code")
 """
 
 import os
@@ -41,6 +43,12 @@ def main():
 
     # Get API URL (default to localhost)
     api_url = os.getenv('PINGVOICE_API_URL', 'http://localhost/api/tts')
+
+    # Get optional voice ID
+    voice_id = os.getenv('PINGVOICE_API_VOICE_ID')
+
+    # Get optional origin identifier
+    origin = os.getenv('PINGVOICE_ORIGIN')
 
     # Get message from command line arguments
     if len(sys.argv) > 1:
@@ -64,7 +72,7 @@ def main():
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
             },
-            json={'message': message},
+            json={'message': message, 'voice_id': voice_id, 'origin': origin},
             timeout=10
         )
 

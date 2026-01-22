@@ -201,6 +201,10 @@ The output style requires Claude to execute a Bash command. If summaries aren't 
 1. Verify the output style is active: check `"outputStyle": "TTS Summary"` in settings.json
 2. Make sure you replaced `_USER_NAME_` in `.claude/output-styles/tts-summary.md`
 
+## Acknowledgments
+
+The TTS summary output style was inspired by [claude-code-hooks-mastery](https://github.com/disler/claude-code-hooks-mastery) by [@disler](https://github.com/disler).
+
 ## License
 
 MIT License - Feel free to modify and share!
